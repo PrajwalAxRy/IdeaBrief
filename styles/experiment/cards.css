@@ -1,0 +1,1647 @@
+/* ============================================================================
+   /experiment/cards — nine card treatments, one per design system
+   ----------------------------------------------------------------------------
+   IMPORTED INTO @layer components from app/experiment/cards/layout.tsx.
+
+   WHY EVERY COLOUR IN THE REPO'S SYSTEMS IS REPEATED HERE. Each design system
+   says its values live in exactly one token file and must never be copied into
+   a component. This file IS that token file for this route: nine systems, nine
+   scoped blocks, each on its own `.xc-<id>` class so no two can shadow one
+   another. Nothing below leaks — `--ob-*` on the page chrome comes from the
+   real `styles/tokens.css`, and every variant's tokens are scoped to its own
+   subtree. A component in this tree still contains no colour value.
+
+   THE VARIANTS ARE NOT RESKINS. Where two systems disagree about the *shape* of
+   a card, the variant follows its own system: Obsidian and Audacity carry no
+   shadow at all, Dark Luxury and Deep Canopy carry no border at all, Audacious
+   is a bento, and the two frontend-design variants are neither. Comparing nine
+   recolours of one shape would answer nothing.
+
+   §0  shell          §1 riley      §2 obsidian    §3 audacity   §4 audacious
+   §5  clean          §6 luxury     §7 canopy      §8 galley     §9 card index
+   ========================================================================= */
+
+@layer components {
+  /* ==========================================================================
+     §0 — PAGE SHELL
+     The chrome around the specimens is the ROOT app's system (Obsidian), read
+     from styles/tokens.css. It is deliberately quiet: a frame that competed
+     with the things inside it would bias the comparison toward whichever
+     variant happened to match it.
+     ======================================================================= */
+
+  .xc-fonts {
+    display: contents;
+  }
+
+  .xc-page {
+    min-height: 100vh;
+    background: var(--ob-canvas);
+    padding: 64px 40px 120px;
+  }
+  .xc-shell {
+    max-width: 1320px;
+    margin-inline: auto;
+  }
+
+  .xc-lede {
+    max-width: 640px;
+    margin-bottom: 56px;
+  }
+  .xc-lede > * + * {
+    margin-top: 14px;
+  }
+
+  .xc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* `start`, not the default `stretch`. Stretched, both tiles in a row take
+       the height of the taller one and the shorter tile grows a dead area
+       INSIDE its own frame, below its notes — which reads as a broken card
+       rather than as a short one. Ragged row bottoms are the honest version. */
+    align-items: start;
+    gap: 32px;
+  }
+
+  /* One specimen. Hairline frame, header strip, then the variant's own ground.
+     `overflow: hidden` so a stage ground fills to the frame's rounded corner
+     instead of painting a square behind it. */
+  .xc-tile {
+    border: 1px solid var(--ob-hairline);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .xc-tile__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--ob-hairline);
+  }
+  .xc-tile__n {
+    flex-shrink: 0;
+  }
+  .xc-tile__tells {
+    padding: 14px 18px 18px;
+    border-top: 1px solid var(--ob-hairline);
+  }
+  .xc-tile__tell {
+    display: flex;
+    gap: 10px;
+    padding: 3px 0;
+  }
+  .xc-tile__tell::before {
+    content: "";
+    flex-shrink: 0;
+    width: 3px;
+    height: 3px;
+    margin-top: 9px;
+    border-radius: 999px;
+    background: var(--ob-dim);
+  }
+
+  /* The stage. Each variant sets its own background on this element, so the
+     card is judged on the ground its system actually specifies rather than on
+     a neutral one — half these systems are built around their ground. */
+  .xc-stage {
+    display: flex;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+  /* Every stack is the same width. A variant that reads better because it was
+     given more room has not won anything. */
+  .xc-stack {
+    width: 340px;
+  }
+
+  .xc-flag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border: 1px solid var(--ob-hairline-strong);
+    border-radius: 4px;
+    color: var(--ob-dim);
+  }
+
+  /* ==========================================================================
+     §1 — RILEY  (riley-design)
+     Warm paper. Surfaces step rather than divide; near-black is the action and
+     the accent is the pointer. Radii one notch softer than its successor.
+     ======================================================================= */
+
+  .xc-riley {
+    --ry-paper: #ffffff;
+    --ry-canvas: #faf9f7;
+    --ry-linen: #f4f1eb;
+    --ry-line: #e7e1d7;
+    --ry-ink: #1a1714;
+    --ry-body: #57514a;
+    --ry-muted: #776e64;
+    --ry-accent: #f05a28;
+    --ry-accent-text: #ae3d12;
+    --ry-lift: 0 1px 2px -1px rgba(61, 48, 36, 0.1), 0 3px 8px -2px rgba(61, 48, 36, 0.08);
+    background: var(--ry-canvas);
+    font-family: var(--font-geist), sans-serif;
+  }
+  .xc-riley .ry-card {
+    background: var(--ry-paper);
+    border: 1px solid var(--ry-line);
+    border-radius: 16px;
+    box-shadow: var(--ry-lift);
+  }
+  .xc-riley .ry-card + .ry-card {
+    margin-top: 12px;
+  }
+  .xc-riley .ry-brief {
+    padding: 18px 20px 20px;
+  }
+  .xc-riley .ry-label {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ry-muted);
+  }
+  .xc-riley .ry-statement {
+    margin-top: 12px;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.008em;
+    line-height: 1.5;
+    color: var(--ry-ink);
+  }
+  .xc-riley .ry-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 16px;
+    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .xc-riley .ry-head::-webkit-details-marker {
+    display: none;
+  }
+  .xc-riley .ry-head:hover {
+    background: var(--ry-linen);
+  }
+  .xc-riley .ry-body {
+    padding: 2px 18px 18px;
+  }
+  /* The accent's focal-point job, and the only accent in the stack. */
+  .xc-riley .ry-marked {
+    border-left: 2px solid var(--ry-accent);
+  }
+  .xc-riley .ry-defs {
+    padding: 2px 12px;
+    background: var(--ry-linen);
+    border: 1px solid var(--ry-line);
+    border-radius: 12px;
+  }
+  .xc-riley .ry-def {
+    display: flex;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--ry-body);
+  }
+  .xc-riley .ry-def + .ry-def {
+    border-top: 1px solid var(--ry-line);
+  }
+  .xc-riley .ry-def dt {
+    flex-shrink: 0;
+    width: 72px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ry-body);
+  }
+  .xc-riley .ry-q + .ry-q {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ry-line);
+  }
+  .xc-riley .ry-q__q {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    line-height: 1.3;
+    color: var(--ry-ink);
+  }
+  .xc-riley .ry-q__why {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ry-body);
+  }
+
+  /* ==========================================================================
+     §2 — OBSIDIAN  (obsidian-design)
+     Near-black, carved by 1px hairlines. Zero shadows. Weight 400 at every
+     size. Blue has exactly three jobs, and marking the CAPTURED facts is job
+     two — verification. The open questions stay neutral on purpose: an unknown
+     is not an action, a verification or a live state, so it does not get blue.
+     ======================================================================= */
+
+  .xc-obsidian {
+    --os-canvas: #0a0a0b;
+    --os-void: #060607;
+    --os-surface: #101012;
+    --os-line: #232326;
+    --os-line-accent: rgba(45, 127, 249, 0.42);
+    --os-text: #f4f4f5;
+    --os-muted: #8a8a93;
+    --os-dim: #5b5b64;
+    --os-accent: #2d7ff9;
+    background: var(--os-canvas);
+    font-family: var(--font-geist), sans-serif;
+  }
+  /* No radius above 10px and no shadow anywhere — both are the system, not an
+     omission. Elevation is the surface step from canvas to --os-surface. */
+  .xc-obsidian .os-card {
+    background: var(--os-surface);
+    border: 1px solid var(--os-line);
+    border-radius: 10px;
+  }
+  .xc-obsidian .os-card + .os-card {
+    margin-top: 10px;
+  }
+  .xc-obsidian .os-card--verified {
+    border-color: var(--os-line-accent);
+  }
+  .xc-obsidian .os-brief {
+    padding: 18px 18px 20px;
+  }
+  .xc-obsidian .os-label {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--os-dim);
+  }
+  .xc-obsidian .os-statement {
+    margin-top: 14px;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.5;
+    color: var(--os-text);
+  }
+  .xc-obsidian .os-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .xc-obsidian .os-head::-webkit-details-marker {
+    display: none;
+  }
+  .xc-obsidian .os-head:hover .os-label {
+    color: var(--os-muted);
+  }
+  .xc-obsidian details[open] .os-head {
+    border-bottom: 1px solid var(--os-line);
+  }
+  .xc-obsidian .os-body {
+    padding: 14px 18px 16px;
+  }
+  /* The verification chip — 4px radius, hairline-accent border, mono 10px. */
+  .xc-obsidian .os-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--os-accent);
+    border: 1px solid var(--os-line-accent);
+    border-radius: 4px;
+  }
+  .xc-obsidian .os-def {
+    display: flex;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--os-muted);
+  }
+  .xc-obsidian .os-def + .os-def {
+    border-top: 1px solid var(--os-line);
+  }
+  .xc-obsidian .os-def dt {
+    flex-shrink: 0;
+    width: 74px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--os-dim);
+  }
+  .xc-obsidian .os-q + .os-q {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--os-line);
+  }
+  .xc-obsidian .os-q__q {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    color: var(--os-text);
+  }
+  .xc-obsidian .os-q__why {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--os-muted);
+  }
+
+  /* ==========================================================================
+     §3 — AUDACITY  (audacity_obs)
+     Obsidian's bones on warm paper. Still no shadows; still hairline-carved;
+     still weight 400. The two real differences from §2 are that the accent is
+     BURNT rather than bright — one token does rule, chip and text — and that
+     each card gets a `--ay-void` head strip, because on paper a band is a
+     register change and it is what gives a borderless-looking card its edge.
+     ======================================================================= */
+
+  .xc-audacity {
+    --ay-canvas: #faf6f0;
+    --ay-void: #f1e9de;
+    --ay-surface: #fffcf7;
+    --ay-line: #e6dbcb;
+    --ay-line-strong: #c8b79c;
+    --ay-line-accent: rgba(191, 68, 19, 0.42);
+    --ay-text: #1a1410;
+    --ay-muted: #5f5347;
+    --ay-dim: #766751;
+    --ay-accent: #bf4413;
+    background: var(--ay-canvas);
+    font-family: var(--font-geist), sans-serif;
+    /* `antialiased` is a dark-theme correction; on paper it renders weight-400
+       glyphs under-baked, which is the exact failure this system warns about. */
+    -webkit-font-smoothing: auto;
+  }
+  .xc-audacity .ay-card {
+    background: var(--ay-surface);
+    border: 1px solid var(--ay-line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .xc-audacity .ay-card + .ay-card {
+    margin-top: 10px;
+  }
+  .xc-audacity .ay-card--verified {
+    border-color: var(--ay-line-accent);
+  }
+  .xc-audacity .ay-strip {
+    padding: 9px 16px;
+    background: var(--ay-void);
+    border-bottom: 1px solid var(--ay-line);
+  }
+  .xc-audacity .ay-label {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    /* --ay-dim measures 4.56 on the void strip and 5.09 on canvas. Verified
+       against the WORST ground, which is the one this system says is the
+       signature failure to skip. */
+    color: var(--ay-dim);
+  }
+  .xc-audacity .ay-accent-label {
+    color: var(--ay-accent);
+  }
+  .xc-audacity .ay-brief {
+    padding: 16px;
+  }
+  .xc-audacity .ay-statement {
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: -0.008em;
+    line-height: 1.65;
+    color: var(--ay-text);
+  }
+  .xc-audacity .ay-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    background: var(--ay-void);
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .xc-audacity .ay-head::-webkit-details-marker {
+    display: none;
+  }
+  /* The hover wash DARKENS. A white-on-white hover is invisible. */
+  .xc-audacity .ay-head:hover {
+    background: #eae0d1;
+  }
+  .xc-audacity details[open] .ay-head {
+    border-bottom: 1px solid var(--ay-line);
+  }
+  .xc-audacity .ay-body {
+    padding: 14px 16px 16px;
+  }
+  .xc-audacity .ay-def {
+    display: flex;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--ay-muted);
+  }
+  .xc-audacity .ay-def + .ay-def {
+    border-top: 1px solid var(--ay-line);
+  }
+  .xc-audacity .ay-def dt {
+    flex-shrink: 0;
+    width: 74px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ay-dim);
+  }
+  .xc-audacity .ay-q + .ay-q {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ay-line);
+  }
+  .xc-audacity .ay-q__q {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.008em;
+    line-height: 1.25;
+    color: var(--ay-text);
+  }
+  .xc-audacity .ay-q__why {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ay-muted);
+  }
+
+  /* ==========================================================================
+     §4 — AUDACIOUS  (audacious-design)
+     Riley with the ambition concentrated. The brief is a BENTO — the house
+     unit: a tinted panel carrying a drawn fragment on top, paper with the
+     prose below. Radii tightened to 14px. The open count is the one oversized
+     numeral, which is the page's single loud thing (rule 10's budget).
+     ======================================================================= */
+
+  .xc-audacious {
+    --ad-paper: #ffffff;
+    --ad-canvas: #faf9f7;
+    --ad-linen: #f4f1eb;
+    --ad-inset: #ebe6dd;
+    --ad-line: #e7e1d7;
+    --ad-line-strong: #d6cec0;
+    --ad-ink: #1a1714;
+    --ad-body: #57514a;
+    --ad-muted: #776e64;
+    --ad-accent: #f05a28;
+    --ad-accent-text: #ae3d12;
+    --ad-lift: 0 1px 2px -1px rgba(61, 48, 36, 0.1), 0 3px 8px -2px rgba(61, 48, 36, 0.08);
+    background: var(--ad-canvas);
+    font-family: var(--font-geist), sans-serif;
+  }
+  .xc-audacious .ad-card {
+    background: var(--ad-paper);
+    border: 1px solid var(--ad-line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .xc-audacious .ad-card + .ad-card {
+    margin-top: 10px;
+  }
+  /* The bento's top half: a linen panel holding a drawn fragment. Radius
+     decreases as you nest, so the panel inside is 10px against the card's 14. */
+  .xc-audacious .ad-bento {
+    padding: 18px 18px 20px;
+    background: var(--ad-linen);
+    border-bottom: 1px solid var(--ad-line);
+  }
+  /* The fragment: the brief itself being written, drawn in code. Three settled
+     lines and one still open — which is the argument the card is making. */
+  .xc-audacious .ad-frag {
+    padding: 14px;
+    background: var(--ad-paper);
+    border: 1px solid var(--ad-line);
+    border-radius: 10px;
+  }
+  .xc-audacious .ad-frag__row {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ad-inset);
+  }
+  .xc-audacious .ad-frag__row + .ad-frag__row {
+    margin-top: 8px;
+  }
+  .xc-audacious .ad-frag__row--short {
+    width: 62%;
+  }
+  .xc-audacious .ad-frag__row--open {
+    width: 44%;
+    background: var(--ad-accent);
+  }
+  .xc-audacious .ad-prose {
+    padding: 16px 18px 18px;
+  }
+  .xc-audacious .ad-label {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ad-muted);
+  }
+  /* On linen, --ad-muted drops to 4.44 and fails AA. Secondary copy on the two
+     darker grounds takes --ad-body. */
+  .xc-audacious .ad-bento .ad-label {
+    color: var(--ad-body);
+  }
+  .xc-audacious .ad-statement {
+    margin-top: 10px;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.008em;
+    line-height: 1.65;
+    color: var(--ad-ink);
+  }
+  .xc-audacious .ad-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .xc-audacious .ad-head::-webkit-details-marker {
+    display: none;
+  }
+  .xc-audacious .ad-head:hover {
+    background: var(--ad-linen);
+  }
+  .xc-audacious .ad-body {
+    padding: 2px 18px 18px;
+  }
+  /* The one oversized numeral. Mono so digits are tabular; a number is not a
+     heading, so it never takes the display tier's tracking. */
+  .xc-audacious .ad-fig {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ad-ink);
+  }
+  .xc-audacious .ad-defs {
+    padding: 2px 12px;
+    background: var(--ad-linen);
+    border: 1px solid var(--ad-line);
+    border-radius: 10px;
+  }
+  .xc-audacious .ad-def {
+    display: flex;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--ad-body);
+  }
+  .xc-audacious .ad-def + .ad-def {
+    border-top: 1px solid var(--ad-line);
+  }
+  .xc-audacious .ad-def dt {
+    flex-shrink: 0;
+    width: 72px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ad-body);
+  }
+  .xc-audacious .ad-q + .ad-q {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ad-line);
+  }
+  .xc-audacious .ad-q__q {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    line-height: 1.3;
+    color: var(--ad-ink);
+  }
+  .xc-audacious .ad-q__why {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ad-body);
+  }
+
+  /* ==========================================================================
+     §5 — CLEAN  (clean-design)
+     Editorial SaaS. Pure white on warm off-white, DM Sans body against Geist
+     headings, overline labels, an 8px grid, and the barely-there two-layer
+     shadow. The accent is near-black rather than a hue — the 3-colour rule.
+     ======================================================================= */
+
+  .xc-clean {
+    --cl-bg: #ffffff;
+    --cl-subtle: #f7f6f2;
+    --cl-border: #e8e6e1;
+    --cl-primary: #0f0e0c;
+    --cl-secondary: #6b6760;
+    --cl-muted: #a8a49f;
+    --cl-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --cl-shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.08);
+    background: var(--cl-subtle);
+    font-family: var(--xc-f-dm), sans-serif;
+  }
+  .xc-clean .cl-card {
+    background: var(--cl-bg);
+    border: 1px solid var(--cl-border);
+    border-radius: 12px;
+    box-shadow: var(--cl-shadow);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .xc-clean .cl-card + .cl-card {
+    margin-top: 16px;
+  }
+  .xc-clean .cl-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--cl-shadow-hover);
+  }
+  .xc-clean .cl-brief {
+    padding: 32px;
+  }
+  /* Overline: DM Sans 500, 11px, uppercase, 0.08em, muted. */
+  .xc-clean .cl-overline {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--cl-muted);
+  }
+  /* Headings are Geist; body is DM Sans. The pairing is the skill's, and it is
+     the one thing that stops this reading as a generic white card. */
+  .xc-clean .cl-statement {
+    margin-top: 16px;
+    font-family: var(--font-geist), sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.45;
+    color: var(--cl-primary);
+  }
+  .xc-clean .cl-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 32px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .xc-clean .cl-head::-webkit-details-marker {
+    display: none;
+  }
+  .xc-clean .cl-title {
+    flex: 1;
+    font-family: var(--font-geist), sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    color: var(--cl-primary);
+  }
+  .xc-clean .cl-count {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--cl-muted);
+  }
+  .xc-clean .cl-body {
+    padding: 0 32px 32px;
+  }
+  /* Clean rule lines between items, no card borders — the FAQ pattern. */
+  .xc-clean .cl-row {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--cl-border);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--cl-secondary);
+  }
+  .xc-clean .cl-row dt {
+    flex-shrink: 0;
+    width: 72px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 2.1;
+    text-transform: uppercase;
+    color: var(--cl-muted);
+  }
+  .xc-clean .cl-q {
+    padding: 16px 0;
+    border-top: 1px solid var(--cl-border);
+  }
+  .xc-clean .cl-q__q {
+    font-family: var(--font-geist), sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    color: var(--cl-primary);
+  }
+  .xc-clean .cl-q__why {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--cl-secondary);
+  }
+
+  /* ==========================================================================
+     §6 — DARK LUXURY  (dark-luxury-design)
+     SUPERSEDED by obsidian-design in this repo — built here as a specimen only.
+     Warm near-black, amber, grain. Cards carry NO border: elevation is an inset
+     top highlight plus a deep shadow. Labels use [bracket] notation in mono,
+     and headline contrast is COLOUR, not weight.
+     ======================================================================= */
+
+  .xc-luxury {
+    --lx-base: #0a0907;
+    --lx-surface: #100f0d;
+    --lx-card: #161412;
+    --lx-border-medium: rgba(255, 248, 230, 0.13);
+    --lx-text: #f0ebe0;
+    --lx-body: #8a8070;
+    --lx-muted: #5a544a;
+    --lx-tertiary: #524c42;
+    --lx-accent: #d4a03c;
+    position: relative;
+    background: var(--lx-base);
+    font-family: var(--xc-f-inter), sans-serif;
+  }
+  /* Grain. Required by the system, and the one place this page paints texture.
+     `pointer-events: none` so it never intercepts a click on the card. */
+  .xc-luxury::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-size: 128px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .xc-luxury .xc-stack {
+    position: relative;
+    z-index: 2;
+  }
+  .xc-luxury .lx-card {
+    background: var(--lx-card);
+    border: none;
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 248, 230, 0.08), 0 4px 24px rgba(0, 0, 0, 0.45);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
+  }
+  .xc-luxury .lx-card + .lx-card {
+    margin-top: 14px;
+  }
+  .xc-luxury .lx-card:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 248, 230, 0.1), 0 12px 40px rgba(0, 0, 0, 0.55);
+  }
+  /* The featured card — amber ring rather than a background change. */
+  .xc-luxury .lx-card--featured {
+    box-shadow: inset 0 1px 0 rgba(255, 248, 230, 0.1), 0 4px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px
+      rgba(212, 160, 60, 0.55), 0 0 30px rgba(212, 160, 60, 0.12);
+  }
+  .xc-luxury .lx-brief {
+    padding: 24px;
+  }
+  .xc-luxury .lx-label {
+    font-family: var(--xc-f-jet), monospace;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    color: var(--lx-accent);
+  }
+  /* Colour contrast, not weight contrast: the whole statement is one weight and
+     the words that matter are bright while the rest recede. */
+  .xc-luxury .lx-statement {
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.4;
+    color: var(--lx-muted);
+  }
+  .xc-luxury .lx-bright {
+    color: var(--lx-text);
+  }
+  .xc-luxury .lx-meta {
+    margin-top: 16px;
+    font-family: var(--xc-f-jet), monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    color: var(--lx-tertiary);
+  }
+  .xc-luxury .lx-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .xc-luxury .lx-head::-webkit-details-marker {
+    display: none;
+  }
+  .xc-luxury .lx-body {
+    padding: 0 24px 24px;
+  }
+  .xc-luxury .lx-row {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--lx-border-medium);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--lx-body);
+  }
+  .xc-luxury .lx-row dt {
+    flex-shrink: 0;
+    width: 78px;
+    font-family: var(--xc-f-jet), monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    line-height: 1.9;
+    text-transform: uppercase;
+    color: var(--lx-muted);
+  }
+  .xc-luxury .lx-q {
+    padding: 14px 0;
+    border-top: 1px solid var(--lx-border-medium);
+  }
+  .xc-luxury .lx-q__q {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: var(--lx-text);
+  }
+  .xc-luxury .lx-q__why {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--lx-body);
+  }
+
+  /* ==========================================================================
+     §7 — DEEP CANOPY  (deep-canopy-design)
+     SUPERSEDED by obsidian-design in this repo — built here as a specimen only.
+     Forest-green ground, cold-white type, one light-blue accent. Elevation is
+     surface lightness plus an inset top highlight; borders are a last resort.
+     Inter Tight, and the 800-against-300 weight gap is the point.
+     ======================================================================= */
+
+  .xc-canopy {
+    --dc-base: #071613;
+    --dc-surface: #0c201a;
+    --dc-card: #112a22;
+    --dc-border: rgba(224, 255, 244, 0.07);
+    --dc-border-medium: rgba(224, 255, 244, 0.13);
+    --dc-text: #ffffff;
+    --dc-body: #a6c0b6;
+    --dc-muted: #7b958a;
+    --dc-tertiary: #6b857b;
+    --dc-accent: #7fb8e8;
+    --dc-accent-subtle: rgba(127, 184, 232, 0.1);
+    background: var(--dc-base);
+    font-family: var(--xc-f-tight), sans-serif;
+  }
+  .xc-canopy .dc-card {
+    background: var(--dc-card);
+    border: none;
+    border-radius: 20px;
+    box-shadow: inset 0 1px 0 rgba(224, 255, 244, 0.06), 0 4px 24px rgba(0, 0, 0, 0.3);
+  }
+  .xc-canopy .dc-card + .dc-card {
+    margin-top: 14px;
+  }
+  .xc-canopy .dc-brief {
+    padding: 24px;
+  }
+  /* Section label: mono, 12px, uppercase, accent, +0.08em. */
+  .xc-canopy .dc-label {
+    font-family: var(--xc-f-plex), monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--dc-accent);
+  }
+  /* Weight 300 against the 800 of a headline elsewhere. Lead size, 20px. */
+  .xc-canopy .dc-statement {
+    margin-top: 14px;
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 0;
+    line-height: 1.5;
+    color: var(--dc-text);
+  }
+  .xc-canopy .dc-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .xc-canopy .dc-head::-webkit-details-marker {
+    display: none;
+  }
+  .xc-canopy .dc-title {
+    flex: 1;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--dc-text);
+  }
+  /* A well: --dc-surface inside a card, subtle border, 12px radius. */
+  .xc-canopy .dc-well {
+    margin: 0 24px 24px;
+    padding: 4px 16px;
+    background: var(--dc-surface);
+    border: 1px solid var(--dc-border);
+    border-radius: 12px;
+  }
+  .xc-canopy .dc-row {
+    display: flex;
+    gap: 14px;
+    padding: 11px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--dc-body);
+  }
+  .xc-canopy .dc-row + .dc-row {
+    border-top: 1px solid var(--dc-border);
+  }
+  .xc-canopy .dc-row dt {
+    flex-shrink: 0;
+    width: 76px;
+    font-family: var(--xc-f-plex), monospace;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 1.9;
+    text-transform: uppercase;
+    color: var(--dc-tertiary);
+  }
+  .xc-canopy .dc-body {
+    padding: 0 24px 24px;
+  }
+  .xc-canopy .dc-q {
+    padding: 14px 0;
+  }
+  .xc-canopy .dc-q + .dc-q {
+    border-top: 1px solid var(--dc-border);
+  }
+  .xc-canopy .dc-q__q {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--dc-text);
+  }
+  .xc-canopy .dc-q__why {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--dc-body);
+  }
+  .xc-canopy .dc-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    font-family: var(--xc-f-plex), monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--dc-accent);
+    background: var(--dc-accent-subtle);
+    border: 1px solid var(--dc-border-medium);
+    border-radius: 999px;
+  }
+
+  /* ==========================================================================
+     §8 — GALLEY  (frontend-design)
+     ----------------------------------------------------------------------
+     Not a design system in the repo — a direction, derived from the subject.
+     A brief with unresolved questions is a manuscript in proof, and publishing
+     already has a shape for that: a typeset block with a ruled margin, and the
+     editor's queries hanging in the margin beside the line they interrogate.
+
+     So there are no cards here. There is a sheet, one margin rule running its
+     full height, and the questions sitting OUTSIDE the text block in the
+     margin — which is the whole idea, and why the margin is 64px rather than a
+     decorative inset. Newsreader throughout: this is a document, not a UI.
+     ======================================================================= */
+
+  .xc-galley {
+    --gl-paper: #f6f2ea;
+    --gl-sheet: #fffdf8;
+    --gl-rule: #ded5c4;
+    --gl-rule-ink: #2a241c;
+    --gl-ink: #221d16;
+    --gl-body: #5a5147;
+    --gl-dim: #8a7f70;
+    --gl-query: #9c3016;
+    background: var(--gl-paper);
+    font-family: var(--xc-f-news), serif;
+  }
+  /* The sheet. One hairline all round and no radius — paper has corners. */
+  .xc-galley .gl-sheet {
+    position: relative;
+    padding: 28px 22px 28px 64px;
+    background: var(--gl-sheet);
+    border: 1px solid var(--gl-rule);
+  }
+  /* The margin rule, drawn as a real line at the margin's edge rather than as a
+     border on a child — it has to run the sheet's FULL height, past every
+     block, or it reads as a divider between two of them instead of as a margin. */
+  .xc-galley .gl-sheet::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 52px;
+    width: 1px;
+    background: var(--gl-rule);
+  }
+  .xc-galley .gl-block + .gl-block {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid var(--gl-rule);
+  }
+  /* Labels live in the margin, set flush right against the rule. `left: -64px`
+     is the sheet's own padding pulled back off: the block's box starts at the
+     text edge, so the margin is negative space outside it. Anchoring at 0 would
+     put the label at the start of the text and there would be no margin at all. */
+  .xc-galley .gl-margin {
+    position: absolute;
+    left: -64px;
+    width: 52px;
+    padding-right: 12px;
+    text-align: right;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--gl-dim);
+  }
+  .xc-galley .gl-block {
+    position: relative;
+  }
+  .xc-galley .gl-statement {
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.5;
+    color: var(--gl-ink);
+  }
+  .xc-galley .gl-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .xc-galley .gl-head::-webkit-details-marker {
+    display: none;
+  }
+  .xc-galley .gl-title {
+    font-size: 16px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--gl-ink);
+  }
+  .xc-galley .gl-rule-dots {
+    flex: 1;
+    height: 1px;
+    background: var(--gl-rule);
+  }
+  .xc-galley .gl-count {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    color: var(--gl-dim);
+  }
+  .xc-galley .gl-entry {
+    display: flex;
+    gap: 12px;
+    padding: 7px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--gl-body);
+  }
+  .xc-galley .gl-entry dt {
+    flex-shrink: 0;
+    width: 62px;
+    font-style: italic;
+    color: var(--gl-dim);
+  }
+  /* A query. The mark hangs in the margin — that is the device this whole
+     variant exists for, and it is why `.gl-q` is positioned rather than padded. */
+  .xc-galley .gl-q {
+    position: relative;
+    padding: 9px 0;
+  }
+  .xc-galley .gl-q + .gl-q {
+    border-top: 1px solid var(--gl-rule);
+  }
+  .xc-galley .gl-q__mark {
+    position: absolute;
+    left: -64px;
+    width: 52px;
+    padding-right: 12px;
+    text-align: right;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--gl-query);
+  }
+  .xc-galley .gl-q__q {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--gl-ink);
+  }
+  .xc-galley .gl-q__why {
+    margin-top: 3px;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--gl-body);
+  }
+
+  /* ==========================================================================
+     §9 — CARD INDEX  (frontend-design)
+     ----------------------------------------------------------------------
+     The second direction, and a deliberately different bet from §8. A brief is
+     a draft, and a draft is typed — so the type is a typewriter face and the
+     prose sits on ruled baselines that are really there rather than drawn under
+     it. The two disclosures are TABS on the card edge, staggered like dividers
+     in a drawer, because a filing card's affordance is a tab and not a chevron.
+     ======================================================================= */
+
+  .xc-card-index {
+    --ix-desk: #cdbca2;
+    --ix-stock: #fbf6e9;
+    --ix-stock-2: #f4ecd9;
+    --ix-rule: #cfc3a8;
+    --ix-rule-blue: #b9c7cf;
+    --ix-ink: #2b2418;
+    --ix-body: #574c3a;
+    --ix-dim: #8b7d64;
+    --ix-red: #a33a25;
+    background: var(--ix-desk);
+    font-family: var(--xc-f-courier), monospace;
+  }
+  .xc-card-index .ix-stack {
+    padding-top: 16px;
+  }
+  .xc-card-index .ix-card {
+    position: relative;
+    background: var(--ix-stock);
+    border: 1px solid var(--ix-rule);
+    border-radius: 2px;
+    box-shadow: 0 1px 0 rgba(43, 36, 24, 0.12), 0 6px 14px -6px rgba(43, 36, 24, 0.35);
+  }
+  .xc-card-index .ix-card + .ix-card {
+    margin-top: 26px;
+  }
+  /* THE CARD IS THE <details>, NOT A CHILD OF IT, and that is forced rather
+     than chosen. `<details>` renders only its <summary> when closed, so a
+     "card" element beside the summary vanishes on close — a closed disclosure
+     would be a floating tab attached to nothing. Putting the stock, the border
+     and a min-height on the details element itself means a closed card is a
+     slim card with a tab, which is what a drawer actually looks like. */
+  .xc-card-index .ix-file {
+    min-height: 36px;
+    padding-top: 20px;
+  }
+  /* The tab pokes above the card's top edge and is staggered per card, which is
+     what makes three cards read as one drawer rather than as three boxes. No
+     ancestor may clip here — `overflow: hidden` anywhere above would shear it. */
+  .xc-card-index .ix-tab {
+    position: absolute;
+    top: -13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    background: var(--ix-stock-2);
+    border: 1px solid var(--ix-rule);
+    border-bottom: 0;
+    border-radius: 3px 3px 0 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ix-body);
+  }
+  .xc-card-index .ix-tab::-webkit-details-marker {
+    display: none;
+  }
+  .xc-card-index .ix-tab:hover {
+    background: var(--ix-stock);
+    color: var(--ix-ink);
+  }
+  .xc-card-index .ix-tab--1 {
+    left: 16px;
+  }
+  .xc-card-index .ix-tab--2 {
+    left: 144px;
+  }
+  .xc-card-index .ix-card__inner {
+    padding: 18px 20px 20px;
+  }
+  /* The header rule: an index card's printed top line, in red. */
+  .xc-card-index .ix-rule-top {
+    height: 2px;
+    margin-bottom: 14px;
+    background: var(--ix-red);
+    opacity: 0.55;
+  }
+  .xc-card-index .ix-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ix-dim);
+  }
+  /* Ruled baselines the text ACTUALLY sits on. 24px line-height against a 24px
+     gradient period, with the rule painted at the bottom of each band — if the
+     two numbers drift apart the prose floats off its lines and the whole
+     conceit stops working, which is why both are stated here together. */
+  .xc-card-index .ix-ruled {
+    margin-top: 10px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 23px,
+      var(--ix-rule-blue) 23px,
+      var(--ix-rule-blue) 24px
+    );
+  }
+  .xc-card-index .ix-statement {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 24px;
+    color: var(--ix-ink);
+  }
+  .xc-card-index .ix-body {
+    padding: 14px 20px 20px;
+  }
+  .xc-card-index .ix-entry {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 24px;
+    color: var(--ix-body);
+  }
+  .xc-card-index .ix-entry dt {
+    flex-shrink: 0;
+    width: 74px;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ix-dim);
+  }
+  .xc-card-index .ix-q {
+    padding: 8px 0;
+  }
+  .xc-card-index .ix-q + .ix-q {
+    border-top: 1px dashed var(--ix-rule);
+  }
+  .xc-card-index .ix-q__q {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ix-ink);
+  }
+  .xc-card-index .ix-q__why {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ix-body);
+  }
+
+  /* ==========================================================================
+     §10 — CONSERVATORY  (deep-canopy-design, re-tuned for light)
+     ----------------------------------------------------------------------
+     §7 carried onto a light ground. RE-TUNED, NOT INVERTED — the same
+     distinction Audacity draws from Obsidian, and for the same reason: four
+     things break when you flip a dark system's lightness, and each one below
+     is a decision rather than a negation.
+
+     WHAT CARRIES OVER — this is the identity, and none of it is "dark":
+
+     · Hue-tinted neutrals. Every ground, line and text tone here is a tint of
+       the same green. This is the one thing that makes it Canopy, and it is
+       also what makes it unlike every other light system in this repo — Riley,
+       Audacious, Audacity and Clean are all WARM. A cool green light theme is
+       genuinely a different position, not a fifth cream.
+     · Borderless cards. Elevation is a surface step, never a border.
+     · The elevation DIRECTION survives intact: card lighter than the page,
+       well darker than the card. On dark that was #112A22 on #071613 with a
+       #0C201A well; here it is white on mineral green with a sage well. Same
+       relationship, both times.
+     · 20px radius, the well at 12px.
+     · Inter Tight, and the weight gap — 300 statement against 600 titles.
+     · IBM Plex Mono metadata, uppercase, +0.08em, accent-coloured label.
+
+     WHAT HAD TO CHANGE, AND WHY:
+
+     | | Deep Canopy | Here | Why |
+     |---|---|---|---|
+     | Accent | `#7FB8E8` light blue | `#1A5F8A` deep blue | The light blue is
+       1.9:1 on white. It cannot be a label, a pill or a link. Deepening rather
+       than re-hueing keeps the blue-against-green relationship that is half of
+       why the dark version reads the way it does. |
+     | Inset top highlight | white at 6% | **removed** | It says "this edge
+       catches the light". On a white card there is nothing lighter to catch
+       it, so it renders as nothing. The shadow and the surface step carry
+       elevation alone — this is the one device that does not survive. |
+     | Shadow | `rgba(0,0,0,0.3)` | green-tinted | A neutral-black shadow over a
+       tinted ground greys the tint out at every card edge and quietly undoes
+       the one thing this system is. |
+     | Text below ink | three levels | **two** | `--dc-tertiary` inverts to
+       roughly 3.6:1 and fails as a label. Rather than ship an unusable tier,
+       there is body and muted, and muted is not universal — see below. |
+
+     THE ONE-GROUND-PER-COLOUR TRAP. Every figure below was read out of the
+     browser against the rendered element, not estimated:
+
+     | | card | well | base |
+     |---|---|---|---|
+     | `--cs-body` | 7.61 | 6.23 | — |
+     | `--cs-muted` | 4.78 | **3.91** | — |
+     | `--cs-accent` | 6.74 | — | 5.75 |
+
+     `--cs-muted` clears AA on the card and FAILS on the well. Mono row labels
+     sit inside the well, so they take `--cs-body`. This is the same trap the
+     warm systems record about their own mid-grey, and it is worth re-measuring
+     after any change to `--cs-well`: darkening the well by two steps to push
+     the green tint moved muted from 4.09 to 3.91 on its own.
+     ======================================================================= */
+
+  .xc-conservatory {
+    /* Grounds — three levels, and the middle one is the card.
+       THE TINT IS PUSHED FURTHER THAN IT WANTS TO BE. A first pass used
+       #EAF0EC with a pure-white card, which measured fine and read as a grey
+       light theme with a faint green cast — i.e. as the generic thing this
+       variant exists not to be. The hue has to survive being 92% light, so the
+       base carries real green and the card is tinted rather than pure white:
+       a #FFFFFF card would be the only element on screen outside the hue. */
+    --cs-base: #e3ede6;
+    --cs-card: #fbfdfb;
+    --cs-well: #dde9e0;
+    --cs-line: #c9dbcf;
+
+    /* Text — two levels below ink. --cs-muted is card-only (see above). */
+    --cs-text: #0f1a15;
+    --cs-body: #46564d;
+    --cs-muted: #64756b;
+
+    --cs-accent: #1a5f8a;
+    --cs-accent-subtle: rgba(26, 95, 138, 0.08);
+    --cs-accent-line: rgba(26, 95, 138, 0.22);
+
+    --cs-lift: 0 1px 2px rgba(16, 42, 32, 0.05), 0 8px 24px -6px rgba(16, 42, 32, 0.1);
+
+    background: var(--cs-base);
+    font-family: var(--xc-f-tight), sans-serif;
+    /* `antialiased` thins glyphs — a dark-theme correction. Weight 300 on a
+       light ground is exactly where that shows, and this variant leans on 300. */
+    -webkit-font-smoothing: auto;
+  }
+  .xc-conservatory .cs-card {
+    background: var(--cs-card);
+    border: none;
+    border-radius: 20px;
+    box-shadow: var(--cs-lift);
+  }
+  .xc-conservatory .cs-card + .cs-card {
+    margin-top: 14px;
+  }
+  .xc-conservatory .cs-brief {
+    padding: 24px;
+  }
+  .xc-conservatory .cs-label {
+    font-family: var(--xc-f-plex), monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--cs-accent);
+  }
+  /* Weight 300 at lead size, against the 600 of the titles below. The gap is
+     the system's headline device scaled to a card, and it is kept rather than
+     bumped to 400: on paper the fix for type reading light is size, not weight.
+     Full ink colour is doing that compensation here. */
+  .xc-conservatory .cs-statement {
+    margin-top: 14px;
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 0;
+    line-height: 1.5;
+    color: var(--cs-text);
+  }
+  .xc-conservatory .cs-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .xc-conservatory .cs-head::-webkit-details-marker {
+    display: none;
+  }
+  .xc-conservatory .cs-title {
+    flex: 1;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--cs-text);
+  }
+  .xc-conservatory .cs-chev {
+    color: var(--cs-muted);
+  }
+  /* The well. Darker than the card, exactly as it is darker than the card in
+     the dark version — the relationship inverts, the direction does not. It
+     keeps a hairline because at one tier down the step alone is slight on
+     light; this is the "borders are a last resort" escape hatch, used once. */
+  .xc-conservatory .cs-well {
+    margin: 0 24px 24px;
+    padding: 4px 16px;
+    background: var(--cs-well);
+    border: 1px solid var(--cs-line);
+    border-radius: 12px;
+  }
+  .xc-conservatory .cs-row {
+    display: flex;
+    gap: 14px;
+    padding: 11px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--cs-body);
+  }
+  .xc-conservatory .cs-row + .cs-row {
+    border-top: 1px solid var(--cs-line);
+  }
+  /* --cs-body, NOT --cs-muted. These labels sit inside the well, where muted
+     measures 4.09:1. This is the whole reason the tier note exists. */
+  .xc-conservatory .cs-row dt {
+    flex-shrink: 0;
+    width: 76px;
+    font-family: var(--xc-f-plex), monospace;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 1.9;
+    text-transform: uppercase;
+    color: var(--cs-body);
+  }
+  .xc-conservatory .cs-body {
+    padding: 0 24px 24px;
+  }
+  .xc-conservatory .cs-q {
+    padding: 14px 0;
+  }
+  .xc-conservatory .cs-q + .cs-q {
+    border-top: 1px solid var(--cs-line);
+  }
+  .xc-conservatory .cs-q__q {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--cs-text);
+  }
+  .xc-conservatory .cs-q__why {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--cs-body);
+  }
+  .xc-conservatory .cs-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    font-family: var(--xc-f-plex), monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--cs-accent);
+    background: var(--cs-accent-subtle);
+    border: 1px solid var(--cs-accent-line);
+    border-radius: 999px;
+  }
+
+  /* ==========================================================================
+     SHARED BEHAVIOUR
+     Chevron rotation and focus rings are the same mechanism in every variant,
+     so they are written once against the shared attribute rather than nine
+     times against nine class names. Colour still comes from each variant's own
+     scope via `currentColor`.
+     ======================================================================= */
+
+  .xc-page details > summary {
+    list-style: none;
+  }
+  .xc-page details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .xc-chev {
+    flex-shrink: 0;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .xc-page details[open] .xc-chev {
+    transform: rotate(180deg);
+  }
+
+  /* The ring is drawn INSIDE the control. Several variants clip their own
+     overflow, and half of them are dark while half are on paper — an inset
+     ring in `currentColor` is legible on every one of them without nine
+     separate colour rules. */
+  .xc-page :where(summary, a, button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xc-page *,
+    .xc-page *::before,
+    .xc-page *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
