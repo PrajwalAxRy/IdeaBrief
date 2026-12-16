@@ -1,0 +1,225 @@
+/* ============================================================================
+   APPLE — design tokens, scoped to /trial5
+   ----------------------------------------------------------------------------
+   /trial5 is /trial1's Define workspace redrawn under the `apple-design` skill.
+   Same content, same three regions, different foundations: system type with
+   size-specific tracking, translucent materials instead of hairline furniture,
+   and motion expressed as springs rather than durations.
+
+   This is the ONLY file in the /trial5 tree permitted to contain a colour
+   value, a font-size, or a line-height. A literal anywhere else is a bug.
+
+   WHY IT ISN'T IN styles/globals.css
+   ----------------------------------
+   The repo root belongs to `obsidian-design`, whose `--ob-*` tokens sit on
+   `:root` for every route. This file is imported by `app/trial5/layout.tsx`
+   instead, so Next ships it only on routes beneath that layout: no obsidian
+   route pays for the bytes, and no obsidian rule is touched. Landing on
+   `:root` is still safe because the namespaces (`--ap-*` vs `--ob-*` vs the
+   `--rl-*` of /trial1) share no variable name and cannot shadow each other.
+   What is NOT safe is a bare-element rule, so every selector in apple.css that
+   isn't an `.ap-` class is scoped under `.ap-app`.
+
+   A NOTE ON MOTION TOKENS. Only the non-gesture transitions have duration
+   tokens here. Anything a pointer can grab is a spring, and a spring has no
+   duration — its parameters live in `lib/trial5/fluid.ts` as damping/response
+   pairs, because they are numbers JavaScript hands to a spring solver, not
+   values CSS can interpolate. Skill §4: "avoid CSS transitions for anything
+   gesture-driven."
+   ========================================================================= */
+
+@layer base {
+  :root {
+    /* ------------------------------------------------------------------------
+       GROUNDS
+       Apple's grouped-background pattern: the window ground is the DIMMER of
+       the two, and content sits on brighter cards above it. Inverting that —
+       white page, grey cards — is what makes a light UI read as a web page
+       rather than as an application.
+       ------------------------------------------------------------------- */
+    --ap-bg: #f2f2f7; /* window ground                            */
+    --ap-bg-elevated: #ffffff; /* cards, popovers, the composer            */
+    --ap-bg-inset: #fbfbfd; /* the scrolling canvas under the material  */
+
+    /* FILLS — for controls, not regions. Grey with alpha, so a fill picks up
+       whatever it is laid on instead of fighting it. */
+    --ap-fill-quaternary: rgba(116, 116, 128, 0.08);
+    --ap-fill-tertiary: rgba(118, 118, 128, 0.12);
+    --ap-fill-secondary: rgba(120, 120, 128, 0.16);
+
+    /* ------------------------------------------------------------------------
+       LABELS — four levels, alpha-based below the first for the same reason.
+       Ratios against --ap-bg.
+       ------------------------------------------------------------------- */
+    --ap-label: #1d1d1f; /* 15.8 — titles, values        */
+    --ap-label-secondary: rgba(60, 60, 67, 0.62); /* 5.9 — running prose        */
+    --ap-label-tertiary: rgba(60, 60, 67, 0.42); /* 3.5 — NEVER body text      */
+    --ap-label-quaternary: rgba(60, 60, 67, 0.24); /* separator-grade marks     */
+
+    /* VIBRANT LABELS — skill §12: over a translucent surface, flat grey text
+       loses its footing when the backdrop changes. These are a step darker and
+       a step heavier than their opaque equivalents, and they are the ONLY text
+       colours permitted on a material. */
+    --ap-label-vibrant: #131315;
+    --ap-label-vibrant-2: rgba(40, 40, 46, 0.78);
+
+    /* ------------------------------------------------------------------------
+       SEPARATORS — the non-opaque one is the default; hairlines here are a
+       last resort rather than the layout device (that is /trial1's system).
+       ------------------------------------------------------------------- */
+    --ap-separator: rgba(60, 60, 67, 0.16);
+    --ap-separator-opaque: #d8d8dc;
+
+    /* ------------------------------------------------------------------------
+       SYSTEM COLOURS. Blue is the accent and it means one thing: the control
+       you are meant to press, or the state that is live. The other four are
+       semantic and never decorative. Each `-text` value is the tint darkened
+       to clear 4.5:1 on --ap-bg; the raw value is for fills and marks only.
+       ------------------------------------------------------------------- */
+    --ap-blue: #007aff;
+    --ap-blue-text: #0062cc; /* 5.05 on --ap-bg                         */
+    --ap-blue-pressed: #0058b8;
+    --ap-blue-wash: rgba(0, 122, 255, 0.1);
+    --ap-blue-ring: rgba(0, 122, 255, 0.35);
+    --ap-on-blue: #ffffff; /* 4.55 on --ap-blue                       */
+
+    --ap-green: #34c759;
+    --ap-green-text: #1d7a38;
+    --ap-green-wash: rgba(52, 199, 89, 0.14);
+    --ap-orange: #ff9500;
+    --ap-orange-text: #9a5b00;
+    --ap-orange-wash: rgba(255, 149, 0, 0.16);
+    --ap-red: #ff3b30;
+    --ap-red-text: #c4231a;
+    --ap-red-wash: rgba(255, 59, 48, 0.12);
+
+    /* ------------------------------------------------------------------------
+       MATERIALS — skill §12. A material is a background AND a blur; declaring
+       one without the other gives a washed-out translucent panel with no
+       optical separation, which is the failure mode that makes glass look
+       cheap. The pairs are kept adjacent here so they are edited together.
+
+       Weight encodes hierarchy: the sidebar is a structural region and takes
+       the heavier material; the toolbar floats over content and takes the
+       lighter one. Never stack two thin materials — legibility collapses.
+       ------------------------------------------------------------------- */
+    --ap-mat-thin: rgba(255, 255, 255, 0.62);
+    --ap-mat-regular: rgba(255, 255, 255, 0.76);
+    --ap-mat-thick: rgba(248, 248, 251, 0.88);
+    --ap-mat-sidebar: rgba(240, 240, 245, 0.72);
+
+    --ap-blur-thin: blur(20px) saturate(180%);
+    --ap-blur-regular: blur(30px) saturate(180%);
+    --ap-blur-thick: blur(44px) saturate(190%);
+
+    /* The bright top edge of a material — light catching a real surface. */
+    --ap-mat-edge: rgba(255, 255, 255, 0.65);
+
+    /* ------------------------------------------------------------------------
+       ELEVATION — three, and a bigger surface reads as thicker (§12): more
+       blur, deeper shadow. The 0.5px ring is the hairline a shadow alone
+       cannot give a white card on a near-white ground.
+       ------------------------------------------------------------------- */
+    --ap-shadow-press: 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+    --ap-shadow-card: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px
+      -4px rgba(0, 0, 0, 0.06);
+    --ap-shadow-panel: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.05), 0 20px 48px
+      -12px rgba(0, 0, 0, 0.18);
+
+    /* ------------------------------------------------------------------------
+       RADII — continuous-corner feel: generous, and decreasing as you nest.
+       ------------------------------------------------------------------- */
+    --ap-r-xs: 6px;
+    --ap-r-sm: 9px;
+    --ap-r-md: 12px;
+    --ap-r-lg: 16px;
+    --ap-r-xl: 22px;
+    --ap-r-pill: 999px;
+
+    /* ------------------------------------------------------------------------
+       TYPE — the SF text styles, by name. There is no size outside this list.
+       ------------------------------------------------------------------- */
+    --ap-t-large: 34px;
+    --ap-t-title1: 28px;
+    --ap-t-title2: 22px;
+    --ap-t-title3: 20px;
+    --ap-t-headline: 17px; /* same size as body; weight is the change    */
+    --ap-t-body: 17px;
+    --ap-t-callout: 16px;
+    --ap-t-subhead: 15px;
+    --ap-t-footnote: 13px;
+    --ap-t-caption: 12px;
+    --ap-t-caption2: 11px;
+
+    /* ------------------------------------------------------------------------
+       TRACKING — skill §15, and the rule this system is least willing to bend:
+       tracking is SIZE-SPECIFIC, never one value for the page. Letters read
+       too far apart as they grow, so display type tightens; small type opens
+       up to stay legible. These follow SF's own tracking table in shape —
+       negative through the titles, crossing zero at footnote, positive below.
+       ------------------------------------------------------------------- */
+    --ap-tr-large: -0.021em;
+    --ap-tr-title1: -0.018em;
+    --ap-tr-title2: -0.014em;
+    --ap-tr-title3: -0.011em;
+    --ap-tr-headline: -0.007em;
+    --ap-tr-body: -0.005em;
+    --ap-tr-callout: -0.004em;
+    --ap-tr-subhead: -0.002em;
+    --ap-tr-footnote: 0;
+    --ap-tr-caption: 0.004em;
+    --ap-tr-caption2: 0.007em;
+    --ap-tr-caps: 0.06em; /* mono, all-caps metadata only            */
+
+    /* ------------------------------------------------------------------------
+       LEADING — inversely proportional to size (§15). Seven values.
+       ------------------------------------------------------------------- */
+    --ap-lead-flat: 1;
+    --ap-lead-display: 1.08;
+    --ap-lead-title: 1.2;
+    --ap-lead-headline: 1.3;
+    --ap-lead-compact: 1.38;
+    --ap-lead-body: 1.47;
+    --ap-lead-loose: 1.6;
+
+    --ap-w-regular: 400;
+    --ap-w-medium: 500;
+    --ap-w-semibold: 600;
+    --ap-w-bold: 700;
+
+    /* ------------------------------------------------------------------------
+       FONTS — §15: "default to the platform's system font before a custom
+       face; it already ships optical sizing, tracking tables, and legibility
+       tuning." So /trial5 loads NO webfont at all, which is also why its
+       layout has no `next/font` call where /trial1 has two. On macOS this
+       resolves to SF Pro, on Windows to Segoe UI Variable; both bring their
+       own optical sizing, which is the point.
+       ------------------------------------------------------------------- */
+    --ap-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text",
+      "Segoe UI", system-ui, sans-serif;
+    --ap-font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", monospace;
+
+    /* ------------------------------------------------------------------------
+       LAYOUT
+       ------------------------------------------------------------------- */
+    --ap-sidebar: 272px;
+    --ap-inspector: 352px;
+    --ap-toolbar: 52px;
+    --ap-measure: 700px;
+    --ap-gutter: 28px;
+
+    /* ------------------------------------------------------------------------
+       MOTION — non-gesture only. See the file header.
+
+       --ap-ease-out and --ap-ease-in are deliberate inverses of one another
+       (§7: mirror the easing on reversible transitions), so a thing that
+       arrives on one curve leaves on its reflection rather than on a second,
+       unrelated curve that reads as a different object.
+       ------------------------------------------------------------------- */
+    --ap-dur-press: 100ms; /* the press highlight. Nothing is faster.   */
+    --ap-dur-fast: 180ms;
+    --ap-dur-base: 260ms;
+    --ap-ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+    --ap-ease-in: cubic-bezier(1, 0, 0.68, 0.28);
+  }
+}
