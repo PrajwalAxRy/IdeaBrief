@@ -4,6 +4,20 @@
    This is the ONLY file in the /trial1 tree permitted to contain a colour
    value, a font-size, or a line-height. A literal anywhere else is a bug.
 
+   THE PALETTE IS RILEY'S AND STAYS RILEY'S. A full port of this route onto
+   Conservatory — the green light re-tuning of `deep-canopy-design` prototyped
+   as variant 08 on `/experiment/cards` — was built and then reverted: the brief
+   is that Conservatory's CARD SHAPE comes across and nothing else does. Grounds,
+   hairlines, text, accent, action, semantics, elevation and both typefaces are
+   all Riley, unchanged.
+
+   What Conservatory actually lent, all of it in riley.css and none of it here:
+   a borderless card carrying its elevation on a surface step plus a lift, a
+   larger 20px card radius, a sans card title at 20/600 where there used to be a
+   mono label, and an accent count pill. Those are shape decisions and they
+   survive a change of palette; the greens did not travel and were never meant
+   to. If the whole route is ever re-themed, this header is the place to say so.
+
    WHY THIS ISN'T IN styles/globals.css
    ------------------------------------
    The repo root belongs to `obsidian-design` and `globals.css` puts `--ob-*` on
@@ -102,6 +116,12 @@
     --rl-r-sm:            8px;
     --rl-r-md:           12px;
     --rl-r-lg:           16px;
+    /* The brief stack's cards, and ONLY those — the one size Conservatory's
+       card shape brought with it. It is a separate token rather than a bump to
+       --rl-r-lg because that step is also the user's chat bubble and the
+       composer, and rounding those to 20 changes the conversation, which is
+       exactly the spillover this port is meant not to have. */
+    --rl-r-card:         20px;
     --rl-r-xl:           24px;
     --rl-r-pill:        999px;
 
@@ -162,6 +182,9 @@
     --rl-font-sans:      var(--font-geist), ui-sans-serif, system-ui, sans-serif;
     --rl-font-mono:      var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
+    /* --rl-font-serif is deliberately NOT here. See the .rl-fonts rule below —
+       declaring it on :root compiles, applies nothing, and looks fine. */
+
     /* ------------------------------------------------------------------------
        LAYOUT
        ------------------------------------------------------------------- */
@@ -176,8 +199,16 @@
        these two are the fixed columns and they are tokens rather than Tailwind
        literals because both rails and the top bar have to agree on them. */
     --rl-rail:             280px;
-    --rl-aside:            360px;
+    /* The brief stack's column. 320, down from the 360 the old summary PANE
+       took: the stack has no background and no border of its own, so its
+       column does not have to look like a piece of furniture — only to be wide
+       enough for a card. The 40px goes to the conversation. */
+    --rl-stack:            320px;
     --rl-topbar:            64px;
+    /* The scrolling region's inline padding. Its two-column grid is declared
+       once, here, so the conversation and the card stack cannot drift apart. */
+    --rl-main-pad:          32px;
+    --rl-col-gap:           24px;
 
     /* ------------------------------------------------------------------------
        MOTION
@@ -189,5 +220,35 @@
     --rl-stagger:         100ms;
     --rl-ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
     --rl-ease-inout:      cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* ==========================================================================
+     THE DOCUMENT VOICE — declared HERE, not on :root, and the distinction is
+     load-bearing.
+
+     `app/trial1/layout.tsx` loads Newsreader through `next/font` and puts
+     `--font-newsreader` on the .rl-fonts wrapper, because a nested layout
+     cannot reach <html> the way the root layout can for Geist.
+
+     A custom property is substituted at computed-value time ON THE ELEMENT
+     THAT DECLARES IT. So `--rl-font-serif: var(--font-newsreader), ...`
+     written on :root resolves against :root, where --font-newsreader does not
+     exist — which makes the whole token guaranteed-invalid, not the serif
+     fallback. Descendants then inherit the invalid value, `font-family:
+     var(--rl-font-serif)` is voided in turn, and every .rl-doc element quietly
+     falls back to the sans it inherits from .rl-app. It compiles, it ships,
+     and the only symptom is that the page looks like it did before.
+
+     Declaring it on the same element that carries --font-newsreader is the
+     fix. .rl-fonts also takes `display: contents` — that half lives in
+     riley.css §18 with the rest of the shell's layout.
+
+     Used by `.rl-doc`, `.rl-doc-sub` and nothing else: the brief's prose and
+     its open questions are the document; everything else on the page is the
+     interface reading it. Set it anywhere else and the distinction stops
+     meaning anything.
+     ======================================================================= */
+  .rl-fonts {
+    --rl-font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
   }
 }

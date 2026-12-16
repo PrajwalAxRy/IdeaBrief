@@ -114,6 +114,92 @@
     color: var(--rl-ink);
   }
 
+  /* Recolours a `.rl-meta` label to the accent — the "BRIEF" label at the top
+     of the stack, and nothing else. --rl-accent-text, never --rl-accent: the
+     raw accent is 3.39:1 and is marks-only. On a sentence this would be the
+     accent doing decoration; on one label it is the focal-point job. */
+  .rl-accent-text {
+    color: var(--rl-accent-text);
+  }
+
+  /* --- THE DOCUMENT VOICE — INVENTED ------------------------------------
+     Two recipes, one job: the brief's own prose, set in the serif so it reads
+     as drafted text rather than as interface copy. Everything else on the
+     page — labels, controls, thread turns, chips — stays sans. The boundary
+     is the point: cross it and neither side means anything.
+
+     NOTE THE TRACKING. Every sans recipe above takes --rl-tracking-snug,
+     because Geist at 16px wants pulling in. A serif at the same size does
+     not: its own sidebearings already do that work, and -0.008em on
+     Newsreader closes the counters until it reads as a compressed sans. This
+     is the one place in the file where `normal` is the considered value
+     rather than the default one.
+
+     Colour is --rl-ink, not --rl-body. These two recipes carry the artifact
+     the product exists to produce; they are not supporting prose. */
+  .rl-doc {
+    font-family: var(--rl-font-serif);
+    font-size: var(--rl-lead);
+    font-weight: var(--rl-w-regular);
+    letter-spacing: var(--rl-tracking-normal);
+    line-height: var(--rl-leading-lead);
+    color: var(--rl-ink);
+    text-wrap: pretty;
+  }
+
+  .rl-doc-sub {
+    font-family: var(--rl-font-serif);
+    font-size: var(--rl-sub);
+    font-weight: var(--rl-w-regular);
+    letter-spacing: var(--rl-tracking-normal);
+    line-height: var(--rl-leading-snug);
+    color: var(--rl-ink);
+    text-wrap: pretty;
+  }
+
+  /* --- FROM CONSERVATORY -------------------------------------------------
+     The two recipes the card shape actually needed, and the only place a
+     `/experiment/cards` variant left a mark on this route. Both are structural
+     — a size, a weight, a shape — so they carry across a palette they were not
+     designed in. The greens did not come with them.
+
+     A card title: "Captured", "Open questions". Sans at 20/600 where a mono
+     uppercase label used to be, because these are words a reader says out
+     loud, and the metadata layer is for ids, counts and timestamps. It also
+     gives the stack a second type size, which is what stopped the pane reading
+     as one undifferentiated column of small text. */
+  .rl-disc__title {
+    font-family: var(--rl-font-sans);
+    font-size: var(--rl-h3);
+    font-weight: var(--rl-w-semibold);
+    letter-spacing: var(--rl-tracking-tight);
+    line-height: var(--rl-leading-tight);
+    color: var(--rl-ink);
+  }
+
+  /* The count pill. Mono in --rl-accent-text on the accent wash — NOT
+     --rl-accent, which is 3.39:1 and marks-only in this palette. That
+     substitution is the whole of what "port the shape, not the colour" means
+     here: Conservatory's blue passes as text and its pill could use the raw
+     accent, Riley's orange cannot, so the pill takes the AA-safe variant the
+     palette already provides. */
+  .rl-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    font-family: var(--rl-font-mono);
+    font-size: var(--rl-meta);
+    font-weight: var(--rl-w-medium);
+    letter-spacing: var(--rl-tracking-meta);
+    line-height: var(--rl-leading-meta);
+    text-transform: uppercase;
+    color: var(--rl-accent-text);
+    background: var(--rl-accent-wash);
+    border: 1px solid var(--rl-accent-line);
+    border-radius: var(--rl-r-pill);
+    font-variant-numeric: tabular-nums;
+  }
+
   /* The metadata layer. Never carries a sentence — uppercase mono at sentence
      length is unreadable. If your mono string has a verb in it, use sans. */
   .rl-meta,
@@ -158,10 +244,18 @@
      ground. A bordered card on --rl-inset has a 1.05:1 border and is invisible.
      ======================================================================= */
 
+  /* NO BORDER, and a larger radius — the two things Conservatory's card shape
+     actually is, kept when the rest of that system was reverted.
+
+     Riley's default card is paper + a hairline + --rl-r-lg. Dropping the
+     hairline works here because the card is --rl-paper on a --rl-canvas ground
+     and `.rl-lift` sits under it: the surface step plus the shadow make the
+     edge, so the border was the third device saying the same thing. It is the
+     one place in this file that departs from Riley's own card recipe, and it
+     is deliberate rather than an omission. */
   .rl-card {
     background: var(--rl-paper);
-    border: 1px solid var(--rl-line);
-    border-radius: var(--rl-r-lg);
+    border-radius: var(--rl-r-card);
   }
 
   .rl-panel {
@@ -344,7 +438,11 @@
     letter-spacing: var(--rl-tracking-meta);
     line-height: var(--rl-leading-flat);
     text-transform: uppercase;
-    color: var(--rl-muted);
+    /* --rl-body, NOT --rl-muted. The chip fills itself with --rl-linen, so it
+       carries its own ground — and muted measures 4.40 on linen, under AA. A
+       component that sets its own background has to take the text colour that
+       is safe on THAT background, not the one that is safe on the page. */
+    color: var(--rl-body);
     background: var(--rl-linen);
     border: 1px solid var(--rl-line);
     border-radius: var(--rl-r-sm);
@@ -386,24 +484,10 @@
     50%      { box-shadow: 0 0 0 5px transparent; }
   }
 
-  /* ==========================================================================
-     11. ROWS
-     The third tier of the card system — a bordered row inside a tinted panel.
-     ======================================================================= */
-
-  .rl-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    background: var(--rl-paper);
-    border: 1px solid var(--rl-line);
-    border-radius: var(--rl-r-md);
-  }
-  .rl-row__icon {
-    flex-shrink: 0;
-    color: var(--rl-muted);
-  }
+  /* 11. ROWS is gone. It was a bordered row inside a tinted panel, and both
+     call sites — the thread's captured fragment and the brief's captured
+     facts — now use `.rl-defs`, which carries the same information with one
+     border per row instead of a rectangle nested in a rectangle. */
 
   /* ==========================================================================
      18. THE WORKSPACE SHELL — INVENTED
@@ -429,10 +513,16 @@
         gaps instead.
      ======================================================================= */
 
-  /* The shell. Fixed-fluid-fixed, exactly viewport height, and it is the SHELL
-     that never scrolls — each pane owns its own overflow. A single page-level
-     scrollbar here would drag the composer and the summary off screen together,
-     which is the one thing a workspace must not do. */
+  /* The shell. Two columns — rail, then everything else — and three rows.
+     Exactly viewport height, and the shell itself never scrolls.
+
+     IT USED TO BE THREE COLUMNS, EACH SCROLLING ITSELF. That is what put a
+     scrollbar down the middle of the page: the conversation's own scrollbar
+     rendered at the right edge of its column, drawing a hard vertical line
+     between the conversation and the cards and splitting one region into two.
+     The conversation and the brief now share ONE scroll container (.rl-main),
+     so there is a single scrollbar and it sits at the window's right edge. The
+     cards stay put inside it by being sticky, not by being a separate pane. */
   /* The root layout's obsidian `body` rule paints a near-black canvas under
      every route in the app. `.rl-app` covers the viewport, but overscroll and
      the scrollbar gutter still flash it warm-black at the edges. `:has()` makes
@@ -445,9 +535,16 @@
     overflow: hidden;
   }
 
+  /* Holds the serif font variable and nothing else. See app/trial1/layout.tsx:
+     `display: contents` keeps a 100dvh grid child from inheriting a box that
+     could push it off screen, while custom properties still inherit through. */
+  .rl-fonts {
+    display: contents;
+  }
+
   .rl-app {
     display: grid;
-    grid-template-columns: var(--rl-rail) minmax(0, 1fr) var(--rl-aside);
+    grid-template-columns: var(--rl-rail) minmax(0, 1fr);
     grid-template-rows: var(--rl-topbar) minmax(0, 1fr);
     height: 100dvh;
     overflow: hidden;
@@ -465,20 +562,46 @@
 
   /* --- Top bar ---------------------------------------------------------- */
 
+  /* Two columns, not three. The bar used to centre the stage control in a
+     middle column bounded by whatever the right-hand cluster happened to
+     measure — so the control moved whenever its neighbours' copy changed, and
+     landed nowhere in particular. Now the bar carries the rail column and one
+     content cell, and the cell re-declares .rl-main__inner's grid: the control
+     is centred over the conversation, and the account control sits over the
+     brief stack. Both are anchored to the layout instead of to a text width. */
   .rl-topbar {
     grid-column: 1 / -1;
+    grid-row: 1;
     display: grid;
-    grid-template-columns: var(--rl-rail) minmax(0, 1fr) auto;
+    grid-template-columns: var(--rl-rail) minmax(0, 1fr);
     align-items: center;
-    gap: 24px;
-    padding-right: 24px;
     background: var(--rl-paper);
     border-bottom: 1px solid var(--rl-line);
   }
 
+  .rl-topbar__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--rl-stack);
+    align-items: center;
+    column-gap: var(--rl-col-gap);
+    padding-inline: var(--rl-main-pad);
+  }
+  /* Right-aligned to the bar's padding edge, which is ~10px outside the brief
+     stack's own right edge: .rl-main loses that much width to its scrollbar
+     and this row does not. Correcting it would mean hard-coding a scrollbar
+     width, which is worse than 10px. */
+  .rl-topbar__account {
+    display: flex;
+    justify-content: flex-end;
+  }
+
   /* The wordmark block sits in the rail column so its right edge lines up with
      the rail's hairline below it — the top bar and the rail read as one
-     L-shaped chrome rather than two unrelated strips. */
+     L-shaped chrome rather than two unrelated strips.
+
+     A link home, like the landing nav's. The glyph turning 90° on hover is
+     borrowed from there too — it is the whole hover affordance, so the
+     wordmark itself needs no underline and no colour change. */
   .rl-topbar__brand {
     display: flex;
     align-items: center;
@@ -486,6 +609,7 @@
     height: 100%;
     padding-inline: 24px;
     border-right: 1px solid var(--rl-line);
+    text-decoration: none;
   }
   .rl-topbar__wordmark {
     font-family: var(--rl-font-sans);
@@ -495,19 +619,30 @@
     line-height: var(--rl-leading-flat);
     color: var(--rl-ink);
   }
-  /* The mark is a filled near-black square, NOT the accent. Rule 4: the accent
-     has three jobs and "being the logo" is not one of them. */
+  /* The mark is a filled near-black square, NOT the accent. The accent has
+     three jobs and "being the logo" is not one of them.
+
+     THIS BROKE IN THE CONSERVATORY PORT and is worth recording. It read
+     `background: var(--rl-action)`, which was correct under Riley because there
+     the action colour WAS near-black. Conservatory's accent can carry white
+     text, so the primary button became the accent — and this rule silently
+     followed it, turning the wordmark blue. Nothing errored; the token it
+     pointed at simply started meaning something else. Bind to --rl-ink, which
+     is what it always meant. */
   .rl-topbar__mark {
     display: grid;
     place-items: center;
     width: 24px;
     height: 24px;
     border-radius: var(--rl-r-sm);
-    background: var(--rl-action);
-    color: var(--rl-on-action);
+    background: var(--rl-ink);
+    color: var(--rl-paper);
     flex-shrink: 0;
+    transition: transform var(--rl-dur-base) var(--rl-ease-out);
   }
-
+  .rl-topbar__brand:hover .rl-topbar__mark {
+    transform: rotate(90deg);
+  }
   /* --- Stage switcher — INVENTED (shape), specified (parts) --------------
      The three stages are PEERS, not steps. No ordinals, no connectors, no
      left-to-right arrow: the user asked for something you can move through in
@@ -595,8 +730,66 @@
     overscroll-behavior: contain;
   }
 
-  /* Left rail: linen, one tier below the canvas thread it sits beside. */
+  /* --- The one scrolling region ------------------------------------------
+     Holds the conversation AND the brief stack, and it runs to the window's
+     right edge — so its scrollbar renders there rather than partway across the
+     page. Everything inside sits on --rl-canvas with no ground change and no
+     border between the two columns, which is what makes the conversation and
+     the cards read as one surface instead of two panes. */
+  .rl-main {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Reserve the scrollbar's width whether or not one is showing. Without it
+       the region is 10px wider on a short conversation than on a long one, so
+       the centred measure moves horizontally as you switch between chats —
+       a jump you notice without being able to say what moved. */
+    scrollbar-gutter: stable;
+  }
+  .rl-main__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--rl-stack);
+    column-gap: var(--rl-col-gap);
+    /* `min-height: 100%` is what lets the composer sit at the bottom of the
+       screen on a two-turn conversation instead of floating up under the last
+       message. It needs the default `align-items: stretch` to reach .rl-conv,
+       which is why the stack opts out per-item with `align-self` rather than
+       this grid opting everything out. */
+    min-height: 100%;
+    padding: 20px var(--rl-main-pad) 0;
+  }
+
+  /* Scrollbars. Three panes scroll independently, so a bar is on screen
+     permanently — and the Windows default is a 15px grey slab with stepper
+     arrows, which on a page whose entire structure is carried by 1.2:1
+     hairlines is comfortably the highest-contrast thing in the layout.
+
+     THE STANDARD PROPERTIES, NOT ::-webkit-scrollbar, and the two cannot be
+     mixed: `scrollbar-color` is an INHERITED property, so setting it anywhere
+     above a scroller reaches that scroller — and Chromium responds by ignoring
+     every ::-webkit-scrollbar rule on the element. The first version of this
+     block had both, which is why it measured 15px with the webkit rules
+     apparently applied and no error anywhere.
+
+     `scrollbar-width` is NOT inherited, so it has to land on the scrolling
+     elements themselves rather than on .rl-app. Both declarations go on the
+     scrollers together; keeping the pair in one place is what stops the next
+     person re-splitting them. */
+  .rl-pane,
+  .rl-main,
+  .rl-stack {
+    scrollbar-width: thin;
+    scrollbar-color: var(--rl-line-strong) transparent;
+  }
+
+  /* Left rail: linen, one tier below the canvas region it sits beside. It is
+     the ONLY vertical border left on the page — the conversation and the cards
+     have none between them by design. */
   .rl-rail {
+    grid-column: 1;
+    grid-row: 2 / -1;
     display: flex;
     flex-direction: column;
     background: var(--rl-linen);
@@ -663,25 +856,23 @@
     margin-top: 5px;
   }
 
-  /* Centre: the thread. Canvas ground, and it is the only pane with a measure —
-     a chat that runs the full width of a 1440px viewport is unreadable at any
-     type size. */
-  .rl-thread {
+  /* The conversation column. A flex column so the composer can be pushed to
+     the bottom on a short conversation and stick to it on a long one. */
+  .rl-conv {
     display: flex;
     flex-direction: column;
-    min-height: 0;
+    min-width: 0;
   }
-  .rl-thread__scroll {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  .rl-thread__measure {
+  /* `1 0 auto`, not `1`. Plain `flex: 1` sets `flex-basis: 0`, which makes the
+     turns block grow from nothing — fine when it is short, but it also lets it
+     shrink under a long conversation and the last turns get squeezed. Grow
+     into spare space, never shrink, measure from content. */
+  .rl-conv__turns {
+    flex: 1 0 auto;
     width: 100%;
     max-width: 720px;
     margin-inline: auto;
-    padding: 28px 32px 8px;
+    padding: 4px 32px 8px;
   }
 
   /* A turn. The assistant speaks as flat prose directly on the canvas; the user
@@ -691,12 +882,6 @@
      actually building, with the user's asides sitting on top of it. */
   .rl-turn + .rl-turn {
     margin-top: 28px;
-  }
-  .rl-turn__label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
   }
   .rl-turn--user {
     display: flex;
@@ -738,19 +923,28 @@
 
   /* --- Composer ---------------------------------------------------------- */
 
-  /* The dock is opaque canvas with a top hairline: the thread scrolls under it,
-     so a translucent dock would show half a sentence bleeding through. It gets
-     no shadow — it is pinned to the pane, not floating above the page. */
+  /* The composer floats over the conversation rather than sitting in a docked
+     band below it. `position: sticky; bottom: 0` inside the one scroll
+     container is what does it — the turns pass behind it as they scroll.
+
+     NO TOP HAIRLINE, and that is the point. A rule across the bottom of the
+     conversation is another seam that stops where the conversation stops. What
+     replaces it is a gradient to the canvas, so text fades out under the
+     composer instead of being sliced by a hard line. The gradient reads a
+     token; it is one colour to transparent, not a decorative ramp. */
   .rl-dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
     flex-shrink: 0;
-    padding: 12px 32px 20px;
-    background: var(--rl-canvas);
-    border-top: 1px solid var(--rl-line);
+    padding-bottom: 20px;
+    background: linear-gradient(to top, var(--rl-canvas) 64%, transparent);
   }
   .rl-dock__measure {
     width: 100%;
     max-width: 720px;
     margin-inline: auto;
+    padding: 20px 32px 0;
   }
 
   .rl-composer {
@@ -761,6 +955,10 @@
     background: var(--rl-paper);
     border: 1px solid var(--rl-line);
     border-radius: var(--rl-r-lg);
+    /* It floats over the conversation now, so it needs the elevation to say
+       so. The focus ring below replaces this shadow rather than stacking on
+       it — two shadows on one control read as a smudge. */
+    box-shadow: var(--rl-lift);
     transition:
       border-color var(--rl-dur-fast) var(--rl-ease-out),
       box-shadow var(--rl-dur-fast) var(--rl-ease-out);
@@ -796,70 +994,183 @@
     color: var(--rl-faint);
   }
 
-  /* --- Right pane: the summary ------------------------------------------ */
+  /* ==========================================================================
+     THE BRIEF STACK — INVENTED
+     ----------------------------------------------------------------------
+     Three cards resting on the canvas at the right: the running summary,
+     always open, and two disclosures below it.
 
-  /* Paper, so every panel inside it can be linen and still clear one step. */
-  .rl-aside {
-    background: var(--rl-paper);
-    border-left: 1px solid var(--rl-line);
-  }
-  .rl-aside__head {
+     IT IS NOT A PANE, AND THAT IS THE WHOLE CHANGE. What used to be here was
+     a --rl-paper column with a left border, a sticky header and its own
+     scrollbar — furniture, and it read as a fifth region of the application
+     rather than as something belonging to the conversation. The column
+     survives, because the brief has to live somewhere and the conversation
+     must never run underneath it, but everything that made the column look
+     like a panel is gone: no background, no border, no header. The canvas runs
+     straight through from the thread, and only the cards are drawn.
+
+     PINNED, NOT STICKY. The stack is its own grid cell, so it simply does not
+     move when the thread scrolls — no `position: sticky`, nothing to out-stack.
+     It scrolls internally only when both disclosures are open and the content
+     outgrows the viewport, which is what --rl-pane's overflow gives it.
+     ======================================================================= */
+
+  /* PINNED BY `sticky`, NOT BY BEING ITS OWN SCROLL PANE. That is the whole
+     difference: the stack now lives inside the conversation's scroll
+     container, sharing its ground and its scrollbar, and simply stays put
+     while the turns move past it.
+
+     `align-self: start` is required. The grid stretches its items by default,
+     and a stretched item is already the full height of its row — there is no
+     travel left for it to stick through, so it silently does nothing.
+
+     `max-height` + `overflow-y` for the case where both cards are open on a
+     short window: without them a sticky element taller than the viewport pins
+     its top and puts its bottom permanently out of reach, since it never moves
+     no matter how far you scroll. This is the only scrollbar besides the
+     region's, and it appears only when the cards genuinely overflow. */
+  .rl-stack {
     position: sticky;
-    top: 0;
-    z-index: 1;
-    padding: 20px 24px 16px;
-    background: var(--rl-paper);
-    border-bottom: 1px solid var(--rl-line);
+    top: 20px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: calc(100dvh - var(--rl-topbar) - 44px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 4px;
   }
-  .rl-aside__body {
-    padding: 20px 24px 32px;
-  }
-  .rl-aside__body > * + * {
-    margin-top: 20px;
-  }
-  .rl-aside__section > * + * {
-    margin-top: 10px;
+  /* Not optional, and it fails in the worst way without it. The stack is a
+     flex column inside a height-constrained grid cell, so its children take
+     the default `flex-shrink: 1` and get squashed to fit the viewport the
+     moment both disclosures are open — and because each card carries
+     `overflow: hidden` for its own hover fill, the squashed remainder is
+     CLIPPED rather than scrolled. The symptom is a card cut off mid-row while
+     the stack reports plenty of scrollable height. */
+  .rl-stack > * {
+    flex-shrink: 0;
   }
 
-  /* The coverage meter. Track is --rl-inset with no border (1.05:1 — the tier
-     step does the work); fill is --rl-accent, which is the accent's third job:
-     the one thing in the pane the eye should land on. */
-  .rl-meter {
-    height: 6px;
-    border-radius: var(--rl-r-pill);
-    background: var(--rl-inset);
+  /* The summary. Always open, and it holds ONE thing — the statement.
+     24px all round, up from Riley's 18/20: a weight-300 line needs more air
+     around it than a 400 one, or the card reads as cramped rather than calm. */
+  .rl-brief {
+    padding: 24px;
+  }
+  .rl-brief__label {
+    margin-bottom: 14px;
+  }
+
+  /* --- Disclosure cards --------------------------------------------------
+     Built on <details>/<summary>, NOT on a useState toggle. It costs no
+     client boundary, and it arrives with the whole keyboard and screen-reader
+     contract already correct — expanded state announced, Enter and Space
+     bound, focusable in the tab order. A hand-rolled version of this is a
+     button, an aria-expanded, an aria-controls and an id, all written to
+     reproduce what the element does natively.
+
+     `overflow: hidden` on the card is load-bearing: the head fills the full
+     width and tints on hover, so without it the hover fill paints square
+     corners over the card's 20px radius. */
+  .rl-disc {
     overflow: hidden;
   }
-  .rl-meter__fill {
-    height: 100%;
-    border-radius: var(--rl-r-pill);
-    background: var(--rl-accent);
-    transition: width var(--rl-dur-slow) var(--rl-ease-out);
+  .rl-disc__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    cursor: pointer;
+    /* Both are needed. Firefox and the spec use `list-style`, Safari and older
+       Chromium only respond to the pseudo-element. Miss either and a default
+       triangle sits in front of the label. */
+    list-style: none;
+    transition: background-color var(--rl-dur-fast) var(--rl-ease-out);
+  }
+  .rl-disc__head::-webkit-details-marker {
+    display: none;
+  }
+  .rl-disc__head:hover {
+    background: var(--rl-linen);
+  }
+  .rl-disc__chevron {
+    flex-shrink: 0;
+    color: var(--rl-muted);
+    transition: transform var(--rl-dur-base) var(--rl-ease-out);
+  }
+  .rl-disc[open] .rl-disc__chevron {
+    transform: rotate(180deg);
+  }
+  .rl-disc__body {
+    padding: 0 24px 24px;
+  }
+  /* Reveal. Cheap, and it only runs on open — a closed <details> does not
+     render its body at all, so there is nothing to animate shut. The
+     reduced-motion block at §17 zeroes it along with everything else. */
+  .rl-disc[open] .rl-disc__body {
+    animation: rl-disc-open var(--rl-dur-base) var(--rl-ease-out);
+  }
+  @keyframes rl-disc-open {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
-  /* An open question. Bottom-border rows rather than cards — the accordion
-     lesson: boxing a short list doubles the border count for nothing. */
-  .rl-open {
+  /* `.rl-disc--marked` is GONE, and it is the one thing the port gave up.
+     Under Riley the open-questions card carried a 2px accent rule down its
+     edge, so the unresolved thing was the single marked object on the screen.
+     Conservatory spends its accent on the count pills instead, and both cards
+     get one — so "captured" and "open" now read as peers rather than as a fact
+     and a warning.
+
+     Not restored, on purpose. Adding the rule back on top of an accent pill
+     would put two accent marks on one card, and the pill is the system's. If
+     the emphasis turns out to matter more than the fidelity, the honest fix is
+     to drop the pill from Captured, not to stack a second mark on Open. */
+
+  /* An open question inside the disclosure. Divider BETWEEN rows only — a
+     border under the last one would draw a line against the card's own
+     padding for no reason. */
+  .rl-question + .rl-question {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rl-line);
+  }
+  .rl-question__why {
+    margin-top: 5px;
+  }
+
+  /* --- Definition rows — captured facts ---------------------------------
+     One panel with hairline-separated rows, NOT a bordered row per fact. The
+     old shape put a .rl-row inside a .rl-panel, which is a bordered rectangle
+     inside a bordered rectangle four times over — eight hairlines to carry
+     four short strings. Hairlines between rows say the same thing with one
+     border each and no nesting. */
+  .rl-defs {
+    padding: 2px 12px;
+    background: var(--rl-linen);
+    border: 1px solid var(--rl-line);
+    border-radius: var(--rl-r-md);
+  }
+  .rl-def {
     display: flex;
-    gap: 10px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--rl-line);
+    gap: 12px;
+    padding: 9px 0;
   }
-  .rl-open:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
+  .rl-def + .rl-def {
+    border-top: 1px solid var(--rl-line);
   }
-  .rl-open__index {
+  /* 76px, not 64. At 64 the longest label ("TRIGGER") cleared but the value
+     column was narrow enough to break "attention / moves on" mid-phrase. */
+  .rl-def__key {
     flex-shrink: 0;
-    font-family: var(--rl-font-mono);
-    font-size: var(--rl-meta);
-    font-weight: var(--rl-w-medium);
-    letter-spacing: var(--rl-tracking-meta);
-    line-height: var(--rl-leading-body);
-    /* --rl-muted, not --rl-faint. These are ordinals a reader uses to refer to
-       a question out loud ("the second one"), so they are text, and --rl-faint
-       is 3.07:1 on paper. */
-    color: var(--rl-muted);
+    width: 76px;
   }
 
   /* ==========================================================================
@@ -868,7 +1179,12 @@
      reads as lag.
      ======================================================================= */
 
-  .rl-app :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  /* `summary` is in this list because the brief stack's disclosure cards are
+     <details>/<summary>, and a <summary> is none of the other six selectors —
+     it is not a button and carries no tabindex, but it IS focusable and IS in
+     the tab order. Without it the two cards were the only keyboard-reachable
+     controls on the page falling back to the UA's default ring. */
+  .rl-app :where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
     outline: 2px solid var(--rl-accent);
     outline-offset: 2px;
     border-radius: var(--rl-r-sm);
@@ -878,6 +1194,15 @@
      second one inside it. */
   .rl-composer__field:focus-visible {
     outline: none;
+  }
+  /* Negative offset, so the ring is drawn INSIDE the row. A disclosure head
+     fills its card edge to edge, and the card carries `overflow: hidden` for
+     the head's hover fill — so a ring sitting 2px outside the head is clipped
+     on three sides by the card that contains it. Pulling it inward is the fix;
+     widening the card's overflow would put the hover fill back over the
+     rounded corners. */
+  .rl-disc__head:focus-visible {
+    outline-offset: -2px;
   }
 
   .rl-app ::selection {
@@ -894,6 +1219,11 @@
   @media (prefers-reduced-motion: reduce) {
     .rl-dot--live {
       animation: none;
+    }
+    /* The wordmark's glyph turn. Hover-only and 220ms, but it is a transform
+       on a decorative mark, which is exactly what this query is for. */
+    .rl-topbar__brand:hover .rl-topbar__mark {
+      transform: none;
     }
     /* Not `animation: none` — that would leave all three dots at their initial
        0.25 opacity, i.e. a permanently half-drawn indicator. Hold them solid

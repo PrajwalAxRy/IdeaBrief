@@ -1,8 +1,8 @@
 'use client';
 
+import { BriefStack } from '@/components/trial1/brief-stack';
 import { ChatRail } from '@/components/trial1/chat-rail';
 import { Composer } from '@/components/trial1/composer';
-import { SummaryPanel } from '@/components/trial1/summary-panel';
 import { ThreadPending, ThreadTurn } from '@/components/trial1/thread';
 import { CHATS, DEFAULT_CHAT_ID, SCRIPTED_REPLY, type Turn } from '@/lib/content/trial1';
 import { useEffect, useRef, useState } from 'react';
@@ -103,29 +103,28 @@ export function Workspace() {
         }}
       />
 
-      <main className="rl-thread">
-        <div ref={scrollRef} className="rl-thread__scroll">
-          <div className="rl-thread__measure">
-            {/* The conversation's own header. It gives the thread a top edge and
-                names what is being defined, so the pane does not simply start
-                mid-sentence when you scroll to the top. */}
-            <div className="mb-7">
-              <p className="rl-meta mb-2">Define</p>
-              <h1 className="rl-h2">{chat.title}</h1>
+      {/* ONE scroll container for the conversation and the brief together.
+          Three independently scrolling panes is what put a scrollbar down the
+          middle of the page and split one surface into two; this is a single
+          region on a single ground, with its scrollbar at the window's right
+          edge and the cards held in place by `position: sticky`. */}
+      <main ref={scrollRef} className="rl-main">
+        <div className="rl-main__inner">
+          <div className="rl-conv">
+            <div className="rl-conv__turns">
+              {turns.map((turn) => (
+                <ThreadTurn key={turn.id} turn={turn} />
+              ))}
+
+              {pending ? <ThreadPending /> : null}
             </div>
 
-            {turns.map((turn) => (
-              <ThreadTurn key={turn.id} turn={turn} />
-            ))}
-
-            {pending ? <ThreadPending /> : null}
+            <Composer value={draft} onChange={setDraft} onSend={handleSend} disabled={pending} />
           </div>
+
+          <BriefStack summary={chat.summary} />
         </div>
-
-        <Composer value={draft} onChange={setDraft} onSend={handleSend} disabled={pending} />
       </main>
-
-      <SummaryPanel summary={chat.summary} />
     </>
   );
 }

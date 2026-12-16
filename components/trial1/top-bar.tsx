@@ -1,4 +1,5 @@
 import { StageSwitcher } from '@/components/trial1/stage-switcher';
+import Link from 'next/link';
 
 /**
  * The L-shaped chrome. The brand block sits in the top bar's first column,
@@ -8,11 +9,23 @@ import { StageSwitcher } from '@/components/trial1/stage-switcher';
  *
  * The mark is near-black, not the accent. Rule 4: the accent has three jobs and
  * "being the logo" is not one of them.
+ *
+ * Two things borrowed from the landing nav, which is the same brand wearing
+ * different clothes: the wordmark is a link home and its glyph turns on hover,
+ * and the account control is a permanent bordered pill rather than a CTA. On
+ * `/` that reasoning is written out at the `Sign In` call site — a filled
+ * button there would sit beside the hero's primary and make two. Here the one
+ * primary on screen is the composer's send control, so the same answer holds
+ * for the same reason.
+ *
+ * What used to sit beside it — `Saved 14:22` — is gone. A timestamp that never
+ * changes is set dressing, and the metadata layer is worth more when it only
+ * carries things that move.
  */
 export function TopBar() {
   return (
     <header className="rl-topbar">
-      <div className="rl-topbar__brand">
+      <Link href="/" className="rl-topbar__brand" aria-label="Groundwork — home">
         <span className="rl-topbar__mark" aria-hidden="true">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
             <title>Groundwork</title>
@@ -25,17 +38,22 @@ export function TopBar() {
           </svg>
         </span>
         <span className="rl-topbar__wordmark">Groundwork</span>
-      </div>
+      </Link>
 
-      <StageSwitcher current="define" />
+      {/* Mirrors .rl-main__inner's two-column grid, so the stage control lands
+          over the conversation and the account control over the brief stack.
+          Centring the control in the bar's own middle column instead — which
+          is what it did — put it 129px right of the conversation it labels at
+          1440px, close enough to centred to look intentional and wrong enough
+          to feel off. */}
+      <div className="rl-topbar__inner">
+        <StageSwitcher current="define" />
 
-      <div className="flex items-center gap-3">
-        {/* Mono carries no sentences — this is a timestamp, which is exactly
-            what the metadata layer is for. */}
-        <span className="rl-meta">Saved 14:22</span>
-        <button type="button" className="rl-btn rl-btn--quiet rl-btn--sm">
-          Share
-        </button>
+        <div className="rl-topbar__account">
+          <button type="button" className="rl-btn rl-btn--secondary rl-btn--sm">
+            Sign In
+          </button>
+        </div>
       </div>
     </header>
   );

@@ -7,27 +7,36 @@ import type { Fragment, Turn } from '@/lib/content/trial1';
  * three things into your brief" is a sentence that costs a line and proves
  * nothing; the same three things as labelled rows are the brief, visibly being
  * written. Linen panel on the canvas thread — one tier, so the step is real.
+ *
+ * The rows share `.rl-defs` with the brief pane's Captured block, and that is
+ * the point rather than a saving: a fact landing in the thread and the same
+ * fact standing in the brief are the same object seen twice, so they are drawn
+ * the same way. They were two different treatments before — a bordered card per
+ * row here, a bordered card per row there — which read as two unrelated widgets
+ * that happened to hold matching strings.
  */
 function TurnFragment({ fragment }: { fragment: Fragment }) {
-  return (
-    <div className="rl-panel p-3">
-      <p className="rl-meta-sm rl-on-tint mb-2 px-1">{fragment.title}</p>
+  const rows =
+    fragment.kind === 'captured'
+      ? fragment.rows.map((row) => ({ key: row.label, value: row.value }))
+      : fragment.rows.map((row) => ({ key: row.domain, value: row.note }));
 
-      <ul className="flex flex-col gap-1">
-        {fragment.kind === 'captured'
-          ? fragment.rows.map((row) => (
-              <li key={row.label} className="rl-row">
-                <span className="rl-meta-sm shrink-0 w-[112px]">{row.label}</span>
-                <span className="rl-sm">{row.value}</span>
-              </li>
-            ))
-          : fragment.rows.map((row) => (
-              <li key={row.domain} className="rl-row">
-                <span className="rl-meta-sm shrink-0 w-[112px]">{row.domain}</span>
-                <span className="rl-sm">{row.note}</span>
-              </li>
-            ))}
-      </ul>
+  return (
+    <div>
+      <p className="rl-meta-sm mb-2">{fragment.title}</p>
+
+      <dl className="rl-defs">
+        {rows.map((row) => (
+          <div key={row.key} className="rl-def">
+            {/* 148px: "WILLINGNESS TO PAY" is the longest key any fragment
+                carries, and at 11px mono with 0.08em tracking it needs ~136px
+                to stay on one line. A key column that wraps stops reading as a
+                column. */}
+            <dt className="rl-meta-sm rl-on-tint shrink-0 w-[148px]">{row.key}</dt>
+            <dd className="rl-sm">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -60,12 +69,18 @@ export function ThreadTurn({ turn }: { turn: Turn }) {
     );
   }
 
-  return (
-    <article className="rl-turn">
-      <div className="rl-turn__label">
-        <span className="rl-meta">Groundwork</span>
-      </div>
+  /* No visible "GROUNDWORK" label. It used to sit above every assistant turn,
+     which meant the same six letters in mono caps three or four times down a
+     single column — and it was labelling something the layout already says.
+     The asymmetry IS the speaker marker: flat prose on the canvas is the
+     assistant, a right-aligned paper card is the user, and there is no third
+     party. A label that repeats what the shape already states is the accessory
+     to take off before leaving the house.
 
+     The name survives for anyone not reading the shape: `aria-label` on the
+     article gives the turn an accessible name without drawing anything. */
+  return (
+    <article className="rl-turn" aria-label="Groundwork">
       <div className="rl-turn__body">
         {turn.paragraphs.map((text) => (
           <p key={text} className="rl-body">
@@ -103,9 +118,6 @@ export function ThreadTurn({ turn }: { turn: Turn }) {
 export function ThreadPending() {
   return (
     <article className="rl-turn" aria-live="polite" aria-label="Groundwork is replying">
-      <div className="rl-turn__label">
-        <span className="rl-meta">Groundwork</span>
-      </div>
       <span className="rl-typing" aria-hidden="true">
         <span />
         <span />

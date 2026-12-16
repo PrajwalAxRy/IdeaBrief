@@ -74,10 +74,11 @@ export function Composer({ value, onChange, onSend, disabled }: Props) {
           </button>
         </div>
 
-        {/* Earns its place: it answers the question the control just raised. */}
-        <p className="rl-hint mt-2 px-1">
-          Enter to send · Shift + Enter for a new line. Nothing here is saved to an account.
-        </p>
+        {/* One job. This answers the question the control just raised — how do
+            I send this — and stops. It used to carry "Nothing here is saved to
+            an account" as a second sentence, which is a true and useful thing
+            to say and not the send button's business to say it. */}
+        <p className="rl-hint mt-2 px-1">Enter to send · Shift + Enter for a new line</p>
       </div>
     </div>
   );

@@ -58,15 +58,15 @@ export type Turn = {
   paragraphs: string[];
   fragment?: Fragment;
   /** Chips under the turn body. Kept to three: past that it is a table. */
-  chips?: { label: string; tone?: 'neutral' | 'caution' | 'positive' }[];
+  chips?: { label: string; tone?: 'neutral' | 'accent' | 'caution' | 'positive' }[];
 };
 
 export type Summary = {
   /** One or two sentences. The text budget is a card's, not an essay's. */
   statement: string;
+  /** Read by the rail's per-chat chip only. The brief stack shows no count. */
   coverage: { answered: number; total: number };
   captured: { label: string; value: string }[];
-  decided: string[];
   open: { question: string; why: string }[];
 };
 
@@ -143,9 +143,15 @@ const INVOICING: Chat = {
         'Then it sits on top rather than replacing anything, which is a constraint worth writing down now — it decides most of the build.',
         'One thing I cannot settle from here: whether studios feel this enough to pay, or whether it is a quiet annoyance they absorb. That is a question for Validate, not for us to guess at.',
       ],
+      /* Accent, not caution, on the second. This chip and the Open questions
+         card in the stack are the SAME OBJECT — raised here, tracked there — so
+         they take the same mark. Caution also says something is wrong, and an
+         unanswered question is not a fault; it is the product working as
+         designed. That leaves caution free to mean an actual warning, which is
+         what the clinic conversation below uses it for. */
       chips: [
         { label: 'Constraint logged', tone: 'positive' },
-        { label: 'Open question', tone: 'caution' },
+        { label: 'Open question', tone: 'accent' },
       ],
     },
     {
@@ -180,11 +186,6 @@ const INVOICING: Chat = {
       { label: 'Who', value: '5–15 person project-based studios' },
       { label: 'Trigger', value: 'Milestone ships, attention moves on' },
       { label: 'Shape', value: 'Sits on top of existing accounting' },
-    ],
-    decided: [
-      'Not a billing tool — the invoice already went out',
-      'Read-only against Xero and friends; no ledger of its own',
-      'Competes with a calendar reminder, not with Xero',
     ],
     open: [
       {
@@ -236,7 +237,6 @@ const HANDOVER: Chat = {
       { label: 'Problem', value: 'Handover detail lost between shifts' },
       { label: 'Who', value: 'Clinical staff — segment not yet fixed' },
     ],
-    decided: ['Regulated from day one; procurement is part of the product'],
     open: [
       {
         question: 'Private group or public healthcare?',
@@ -281,10 +281,6 @@ const WAREHOUSE: Chat = {
       { label: 'Who', value: 'Single-site warehouses, under 20 staff' },
       { label: 'Decision', value: 'Resell / refurbish / write off' },
     ],
-    decided: [
-      'Grading happens at goods-in, not at the pile',
-      'Photo-first — no barcode assumption',
-    ],
     open: [
       {
         question: 'Is the write-off cost big enough to fund the fix?',
@@ -311,7 +307,7 @@ export const SCRIPTED_REPLY: Turn = {
   role: 'assistant',
   paragraphs: [
     'Noted — I have added that to the brief rather than answering it, because it is a claim about the world and I have no evidence for it yet.',
-    'Two of the three open questions are still open. Close those and this brief is worth researching.',
+    'Two of the three open questions are still unanswered. Close those and this brief is worth researching.',
   ],
   chips: [{ label: 'Added to brief', tone: 'positive' }],
 };
